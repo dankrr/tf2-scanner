@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.coverage
+cache
+cached_inventories
+data
+
+container-cache-backup
+container-cache-backup/**
+tf2scanner-backup.*

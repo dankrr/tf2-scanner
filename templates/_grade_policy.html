@@ -1,0 +1,6 @@
+{% macro is_container(item) -%}
+{%- set cls = item.item_class|default('',true)|lower -%}
+{%- set typ = item.item_type_name|default('',true)|lower -%}
+{%- set name = (item.base_name or item.display_name or '')|lower -%}
+{%- if cls in ('supply_crate','crate','case','container','tool_crate') or 'case' in typ.split() or 'crate' in typ.split() or typ in ('#tf_tool_crate','#tf_supply_crate') or name.endswith(' case') or name.endswith(' crate') or ' crate #' in name or ' case #' in name -%}1{%- endif -%}
+{%- endmacro %}

@@ -1,0 +1,63 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-test.txt
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m pytest -q
+      - run: python scripts/check_legacy.py
+
+  javascript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts jsdom@26.1.0
+      - run: node tests/test_modal.js
+      - run: node tests/test_submit.js
+      - run: node tests/test_variant_artwork.js
+      - run: node tests/test_settings_refresh.js
+      - run: node tests/test_inventory_filters.js
+      - run: for f in static/*.js; do node --check "$f"; done
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag tf2scanner:test .
+      - run: docker run --rm --entrypoint python tf2scanner:test -m pip check
+      - run: cp .env.example .env && docker compose config --quiet
+      - name: Verify persistent mounts
+        run: |
+          mkdir -p cache cached_inventories data
+          touch cache/compose-test cached_inventories/compose-test data/compose-test
+          docker compose run --rm --no-deps --entrypoint sh tf2scanner -c 'test -f /app/cache/compose-test && test -f /app/cached_inventories/compose-test && test -f /app/data/compose-test && touch /app/cache/compose-written'
+          test -f cache/compose-written

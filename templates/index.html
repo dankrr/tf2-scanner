@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TF2 Inventory Checker</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css', v='compact-1') }}"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      img {
+        vertical-align: middle;
+      }
+      .retry-button:hover {
+        background: rgba(255, 0, 0, 0.1);
+      }
+      .inventory-scroll {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        position: relative;
+        padding: 0 20px;
+      }
+      .inventory-scroll .inventory-container {
+        display: grid;
+        grid-template-rows: repeat(4, auto);
+        grid-auto-flow: column;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+      }
+      .inventory-scroll .inventory-container::-webkit-scrollbar {
+        height: 6px;
+      }
+      .inventory-scroll .inventory-container::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .inventory-scroll .inventory-container::-webkit-scrollbar-thumb {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+      }
+      .scroll-arrow {
+        background: transparent;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        font-size: 1.4rem;
+        padding: 0 6px;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        display: none;
+      }
+      .scroll-arrow.left {
+        left: 0;
+      }
+      .scroll-arrow.right {
+        right: 0;
+      }
+      .form-actions {
+        margin-top: 0.75rem;
+      }
+      #item-modal {
+        background: #20272e;
+        color: #e4e9ef;
+        border: 1px solid #414c58;
+        border-radius: 10px;
+        padding: 0;
+        width: min(460px, calc(100vw - 24px));
+        max-height: calc(100vh - 24px);
+        overflow: auto;
+        box-sizing: border-box;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      #item-modal[open] { opacity: 1; }
+      #item-modal::backdrop { background: rgba(0, 0, 0, 0.6); }
+      #item-modal .modal-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: relative;
+        padding: 14px 44px 12px 16px;
+        background: #2b3540;
+        border-bottom: 1px solid #414c58;
+      }
+      #item-modal #modal-title { margin: 0; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+      #item-modal #modal-custom-name { color: #b4c0cb; font-size: .85rem; overflow-wrap: anywhere; }
+      #item-modal #modal-badges { position: static; display: flex; flex-wrap: wrap; margin-top: 4px; }
+      #item-modal #modal-effect { display: none; }
+      #item-modal .modal-close { position: absolute; top: 8px; right: 8px; }
+      #item-modal .modal-body { position: relative; }
+      #item-modal .modal-item-layout { display: flex; gap: 12px; padding: 14px 16px; align-items: flex-start; }
+      #item-modal .modal-artwork { position: relative; flex: 0 0 64px; width: 64px; height: 64px; background: transparent; }
+      #item-modal .modal-artwork img { position: absolute; inset: 0; width: 64px; height: 64px; object-fit: contain; background: transparent; border: 0; box-shadow: none; }
+      #item-modal .modal-item-particle { opacity: .65; }
+      #item-modal .modal-details { flex: 1; min-width: 0; display: grid; gap: 7px; font-size: .875rem; overflow-wrap: anywhere; }
+      #item-modal .modal-attribute { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      #item-modal .modal-attribute > :last-child { text-align: right; }
+      #item-modal .modal-label { color: #aab8c5; flex-shrink: 0; }
+      #item-modal .modal-more { border-top: 1px solid #414c58; padding-top: 8px; }
+      #item-modal .modal-more summary { color: #a6c1d6; cursor: pointer; }
+      #item-modal .modal-more .modal-attribute { margin-top: 6px; }
+      #item-modal .modal-details h4, #item-modal .modal-details ul { margin: 0; }
+      #item-modal .modal-strange-parts { display: grid; gap: 5px; border-top: 1px solid #414c58; padding-top: 7px; }
+      #item-modal .modal-strange-parts h4 { color: #e29a69; font-size: .85rem; font-weight: 600; }
+      #item-modal .modal-strange-parts .modal-label { flex-shrink: 1; min-width: 0; }
+      #item-modal .modal-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-top: 1px solid #414c58; }
+      #item-modal .modal-action, #item-modal .modal-close {
+        background: transparent; color: #d5dfe8; border: 1px solid #526171; border-radius: 5px;
+        font: inherit; font-size: .8rem; text-decoration: none; padding: 6px 9px; cursor: pointer;
+      }
+      #item-modal .modal-action { display: inline-flex; align-items: center; gap: 6px; }
+      #item-modal .modal-action i { color: #a6c1d6; font-size: .8em; flex-shrink: 0; }
+      #item-modal .modal-inspect { border-color: #64839d; color: #a6c1d6; }
+      #item-modal .modal-action:hover, #item-modal .modal-close:hover { background: #35424e; }
+      #item-modal .modal-action:focus-visible, #item-modal .modal-close:focus-visible { outline: 2px solid #a6c1d6; outline-offset: 2px; }
+      @media (max-width: 360px) {
+        #item-modal .modal-item-layout { gap: 8px; padding: 12px; }
+        #item-modal .modal-attribute { gap: 6px; flex-wrap: wrap; }
+      }
+      .item-badges {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        display: flex;
+        gap: 2px;
+      }
+      .item-badges span {
+        font-size: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-container">
+      <main class="content-wrap">
+        <header class="scanner-heading">
+          <div class="scanner-brand"><span class="scanner-mark" aria-hidden="true"><i class="fa-solid fa-crosshairs"></i></span>
+            <div><h1>TF2 Inventory Scanner</h1><p>Explore and compare public inventories.</p></div>
+          </div>
+        </header>
+        {% with msgs = get_flashed_messages() %} {% if msgs %}
+        <ul class="flash">
+          {% for m in msgs %}
+          <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %} {% endwith %}
+        <form method="post" class="input-form" id="scan-form">
+          <div class="scan-panel-heading"><label for="steamids">Steam profiles</label><span>Multiple players supported</span></div>
+          <div class="input-wrapper">
+            <i class="fa-brands fa-steam input-steam-icon"></i>
+            <!-- prettier-ignore -->
+            <textarea
+              id="steamids"
+              name="steamids"
+              placeholder="Paste Steam IDs or Steam Community profile links…"
+              rows="3"
+              autofocus
+            >{{ steamids|default('') }}</textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary-btn action-button">
+              <i class="fa-solid fa-magnifying-glass"></i> Scan inventories
+            </button>
+            <button
+              id="refresh-failed-btn"
+              type="button"
+              disabled
+              class="refresh-btn action-button"
+            >
+              <i class="fa-solid fa-arrows-rotate"></i> Refresh Failed
+            </button>
+            <button id="toggle-density" type="button" class="action-button">
+              <i class="fa-solid fa-compress"></i> Compact
+            </button>
+            <button id="toggle-quality" type="button" class="action-button">
+              <i class="fa-solid fa-border-all"></i> Border Mode
+            </button>
+          </div>
+        </form>
+        <p id="scan-error" role="alert" hidden></p>
+
+        <section id="inventory-filters" class="inventory-filters" hidden aria-label="Filter all inventories">
+          <div class="filter-heading"><label for="global-item-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search all inventories</label><span id="filter-count" role="status"></span></div>
+          <input type="search" id="global-item-search" placeholder="Item name, effect, spell, part, SKU…" autocomplete="off" />
+          <div class="filter-toolbar">
+          <div class="filter-chips" role="group" aria-label="Item categories">
+            {% for key, label, icon in [('all','All','layer-group'),('unusual','Unusual','star'),('strange','Strange','crosshairs'),('australium','Australium','gold-bar'),('spells','Spells','wand-magic-sparkles'),('parts','Strange Parts','wrench'),('warpaint','War Paint','paintbrush'),('decorated','Decorated','palette'),('killstreak','Killstreak','angles-right'),('craft','Craft number','hashtag')] %}
+            <button type="button" class="filter-chip filter-{{ key }}" data-filter="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">{% if key == 'australium' %}<img class="australium-icon homepage-australium-icon" src="{{ url_for('static',filename='images/logos/australium.png') }}" alt="" aria-hidden="true">{% else %}<i class="fa-solid fa-{{ icon }}" aria-hidden="true"></i>{% endif %} {{ label }}</button>
+            {% endfor %}
+          </div>
+          <div class="player-sort" role="group" aria-label="Sort players">
+            <span>Sort by</span>
+            <button type="button" class="filter-chip" data-player-sort="hours" aria-pressed="false"><i class="fa-solid fa-clock" aria-hidden="true"></i> Hours <i class="fa-solid fa-arrow-down sort-direction" aria-hidden="true"></i></button>
+            <button type="button" class="filter-chip" data-player-sort="value" aria-pressed="false"><i class="fa-solid fa-coins" aria-hidden="true"></i> Inventory value <i class="fa-solid fa-arrow-down sort-direction" aria-hidden="true"></i></button>
+          </div>
+          </div>
+        </section>
+
+        <div id="results" class="fade-in" data-key-ref="{{ summary_key_ref|default(0) }}">
+          <div id="completed-bucket" class="bucket">
+            <h2 class="bucket-title">Completed</h2>
+            <div id="completed-container">
+              {% for user in completed_users %} {% if user is string %} {{
+              user|safe }} {% else %} {% include "_user.html" %} {% endif %} {%
+              endfor %}
+            </div>
+          </div>
+          <div id="failed-bucket" class="bucket">
+            <h2 class="bucket-title">Failed</h2>
+            <div id="failed-container">
+              {% for user in failed_users %} {% if user is string %} {{
+              user|safe }} {% else %} {% include "_user.html" %} {% endif %} {%
+              endfor %}
+            </div>
+          </div>
+          <button id="jump-btn" class="jump-btn hidden">
+            New results — Jump ↓ (0)
+          </button>
+        </div>
+
+        <div id="toast-container">
+          <div id="scan-toast" class="toast hidden">
+            <i class="fa-solid fa-arrows-rotate fa-spin" aria-hidden="true"></i>
+            Scanning…
+          </div>
+        </div>
+
+        <dialog id="item-modal" aria-labelledby="modal-title">
+          <div class="modal-header">
+            <div id="modal-effect" class="modal-effect"></div>
+            <h3 id="modal-title"></h3>
+            <button type="button" class="modal-close" data-modal-close aria-label="Close item details">×</button>
+            <div id="modal-custom-name"></div>
+            <div id="modal-badges" class="item-badges"></div>
+          </div>
+          <div class="modal-body">
+            <div id="modal-effect-bg" class="particle-overlay"></div>
+            <img
+              id="modal-img"
+              src=""
+              width="64"
+              height="64"
+              alt=""
+              loading="lazy"
+            />
+            <div id="modal-details"></div>
+          </div>
+        </dialog>
+      </main>
+      <footer class="site-footer">
+        <p class="attribution">
+          Pricing and particles provided by
+          <a
+            href="https://backpack.tf"
+            target="_blank"
+            rel="noopener"
+            class="bptf-link"
+          >
+            Backpack.tf
+            <img
+              src="/static/images/logos/bptf_small.PNG"
+              alt="Backpack.tf logo"
+              class="footer-icon"
+              loading="lazy"
+            />
+          </a>
+          <br />
+          Simplified Schemas provided by
+          <a
+            href="https://autobot.tf/"
+            target="_blank"
+            rel="noopener"
+            class="schema-link"
+            >Autobot.tf
+            <img
+              src="/static/images/logos/tf2autobot.png"
+              alt="Autobot.tf logo"
+              class="footer-icon"
+              loading="lazy"
+          /></a>
+        </p>
+
+        <p class="disclaimer">
+          <i class="fab fa-steam steam-icon"></i>
+          Team Fortress 2 and all related assets are © Valve Corporation.<br />
+          Steam and the Steam logo are trademarks of Valve Corporation.<br />
+          <em>This project is not affiliated with or endorsed by Valve.</em>
+        </p>
+      </footer>
+    </div>
+
+    <!-- Floating controls -->
+    <button
+      id="scroll-top-btn"
+      type="button"
+      class="floating-btn"
+      aria-label="Go to top"
+      title="Go to top"
+    >
+      <span class="icon" aria-hidden="true"><i class="fa-solid fa-arrow-up"></i></span>
+    </button>
+
+    <button
+      id="refresh-floating-btn"
+      type="button"
+      class="floating-btn"
+      aria-label="Refresh failed inventories"
+      title="Refresh failed"
+      style="display: none"
+    >
+      <span class="icon" aria-hidden="true"><i class="fa-solid fa-arrows-rotate"></i></span>
+    </button>
+
+    <script>
+      window.initialIds = {{ failed_ids|tojson|safe }};
+      window.badgeIconRegistry = {{ badge_icon_registry|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='lazyload.js', v='schema-stream-7') }}"></script>
+    <script src="{{ url_for('static', filename='modal.js', v='icons-2') }}"></script>
+    <script src="{{ url_for('static', filename='retry.js', v='icons-2') }}"></script>
+    {% if variant_image_mode|default('off') != 'off' %}
+    <script>window.variantImageMode = {{ variant_image_mode|tojson }};</script>
+    <script src="{{ url_for('static', filename='variant_artwork.js', v='2') }}"></script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='submit.js', v='home-1') }}"></script>
+    <script src="{{ url_for('static', filename='ui.js', v='artwork-settings-1') }}"></script>
+    <script src="{{ url_for('static', filename='inventory_filters.js', v='4') }}"></script>
+    <script>
+      function attachScrollButtons() {
+        document.querySelectorAll(".inventory-scroll").forEach((wrapper) => {
+          const container = wrapper.querySelector(".inventory-container");
+          if (!container || wrapper.dataset.scrollBound) return;
+          wrapper.dataset.scrollBound = "1";
+          function pageSize() {
+            return container.offsetWidth || container.clientWidth;
+          }
+          const left = wrapper.querySelector(".scroll-arrow.left");
+          const right = wrapper.querySelector(".scroll-arrow.right");
+          function updateVisibility() {
+            const show =
+              container.scrollWidth > container.clientWidth &&
+              container.childElementCount > 0;
+            if (left) left.style.display = show ? "block" : "none";
+            if (right) right.style.display = show ? "block" : "none";
+          }
+          updateVisibility();
+          container.addEventListener("scroll", updateVisibility);
+          if (typeof ResizeObserver !== "undefined") {
+            new ResizeObserver(updateVisibility).observe(container);
+          }
+
+          if (left) {
+            left.addEventListener("click", () => {
+              container.scrollBy({ left: -pageSize(), behavior: "smooth" });
+            });
+          }
+          if (right) {
+            right.addEventListener("click", () => {
+              container.scrollBy({ left: pageSize(), behavior: "smooth" });
+            });
+          }
+
+          container.addEventListener(
+            "wheel",
+            (e) => {
+              if (
+                container.scrollWidth > container.clientWidth &&
+                (e.deltaX !== 0 || e.shiftKey)
+              ) {
+                e.preventDefault();
+                const delta = e.deltaX || e.deltaY;
+                const direction = delta > 0 ? 1 : -1;
+                container.scrollBy({
+                  left: direction * pageSize(),
+                  behavior: "smooth",
+                });
+              }
+            },
+            { passive: false },
+          );
+        });
+      }
+      if (window.attachHandlers) {
+        const oldAttach = window.attachHandlers;
+        window.attachHandlers = function () {
+          oldAttach();
+          attachScrollButtons();
+        };
+      }
+      document.addEventListener("DOMContentLoaded", attachScrollButtons);
+    </script>
+    {% if variant_image_mode|default('off') != 'off' %}
+    <footer id="artwork-attribution" class="artwork-attribution" hidden>
+      <a href="https://tastyrock.com/" target="_blank" rel="noopener noreferrer">Data by TastyRock</a>
+    </footer>
+    {% endif %}
+    <!-- Floating Display Settings (gear) -->
+    <button
+      id="settings-fab"
+      class="fab fab-left"
+      aria-label="Settings"
+      aria-expanded="false"
+      aria-controls="settings-menu"
+      title="Settings"
+      type="button"
+    >
+      <i class="fa-solid fa-gear" aria-hidden="true"></i>
+    </button>
+
+    <div
+      id="settings-menu"
+      class="settings-menu"
+      role="menu"
+      aria-hidden="true"
+    >
+      <button
+        class="settings-item"
+        id="settings-compact-btn"
+        role="menuitem"
+        aria-pressed="false"
+        type="button"
+      >
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-down-left-and-up-right-to-center"></i></span>
+        <span class="label">Compact</span>
+      </button>
+      <button
+        class="settings-item"
+        id="settings-border-btn"
+        role="menuitem"
+        aria-pressed="false"
+        type="button"
+      >
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-border-none"></i></span>
+        <span class="label">Border Mode</span>
+      </button>
+      {% if variant_image_mode|default('off') != 'off' %}
+      <div id="variant-artwork-status" class="settings-note" role="status">Artwork: waiting for inventories</div>
+      {% endif %}
+      <button class="settings-item" id="settings-refresh-data-btn" role="menuitem" type="button">
+        <span class="icon" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
+        <span class="label">Refresh schema &amp; prices</span>
+      </button>
+      <div id="settings-refresh-data-status" class="settings-note" role="status">TF2 schema, Backpack.tf prices and currencies</div>
+    </div>
+  </body>
+</html>

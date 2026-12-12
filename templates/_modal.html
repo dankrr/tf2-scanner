@@ -1,0 +1,60 @@
+{% from "_grade_policy.html" import is_container %}
+{% set show_grade = item.grade_name and not is_container(item) %}
+<div class="modal-content">
+  <h3>
+    {{ item.display_name }}
+    {% if item.is_australium %}
+      <img src="/static/images/logos/australium.png" class="australium-icon" alt="Australium">
+    {% endif %}
+  </h3>
+  {% if item.unusual_effect_name %}
+    <p><strong>Unusual Effect:</strong>
+      <span class="unusual-effect">{{ item.unusual_effect_name }}</span>
+    </p>
+  {% endif %}
+  {% if item.craftable is not none %}
+    <p><strong>{% if item.craftable %}Craftable{% else %}Uncraftable{% endif %}</strong></p>
+  {% endif %}
+  {% if item.killstreak_name or item.tier_name or item.sheen_name or item.killstreak_effect %}
+    <!-- Killstreak styling updated -->
+    <div class="killstreak-info">
+      {% if item.tier_name or item.killstreak_name %}
+        <span class="killstreak-tier">{{ item.tier_name or item.killstreak_name }}</span>
+      {% endif %}
+      {% if item.sheen_name %}
+        <span class="sheen">
+          <span class="sheen-dot" style="{{ item.sheen_gradient_css or 'background-color:' ~ item.sheen_color }}"></span>
+          {{ item.sheen_name }}
+        </span>
+      {% endif %}
+      {% if item.killstreak_effect %}
+        <span class="killstreaker">| {{ item.killstreak_effect }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if show_grade or item.wear_name or item.paintkit_name %}
+    <div class="killstreak-info">
+      {% if show_grade %}
+        <span class="meta-badge grade-badge grade-{{ (item.grade_name or '')|lower|replace(' ', '-') }}">{{ item.grade_name }}</span>
+      {% endif %}
+      {% if item.wear_name %}
+        <span class="meta-badge wear-badge">{{ item.wear_name }}</span>
+      {% endif %}
+      {% if item.paintkit_name %}
+        <span class="meta-badge">{{ item.paintkit_name }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if item.killstreak_tool_type %}
+    <h4>{{ item.tier_name or "Killstreak Item" }}</h4>
+    <p><strong>Weapon:</strong> {{ item.target_weapon_name or "Unknown" }}</p>
+    {% if item.fabricator_requirements %}
+      <p><strong>Parts Required:</strong></p>
+      <ul>
+      {% for part in item.fabricator_requirements %}
+        <li>{{ part.part }} × {{ part.qty }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+</div>

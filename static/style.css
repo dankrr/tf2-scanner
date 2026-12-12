@@ -1,0 +1,1382 @@
+/* --- Font Awesome (for UI icons) --- */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+  font-family: "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
+  margin: 2em;
+  line-height: 1.5;
+}
+
+input,
+textarea,
+button,
+.user-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  color: #fff;
+}
+
+.user-card {
+  border-radius: 4px;
+  padding: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+}
+
+.user-box.loading {
+  opacity: 0.6;
+  filter: grayscale(0.4);
+}
+
+.profile-header .avatar-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+/* ───── Profile header layout ─────────────────────────────── */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-header .avatar-link img {
+  width: 64px;
+  border-radius: 8px;
+}
+
+/* ───── New user header layout ────────────────────────────── */
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #1e1e1e;
+}
+
+.user-card .card-body {
+  position: relative;
+  z-index: 0;
+}
+
+.user-card .user-header,
+.user-card .sticky-header {
+  z-index: 5;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-pic {
+  width: 64px;
+  border-radius: 8px;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-search {
+  background: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: #fff;
+}
+
+.action-button.active {
+  background-color: #666;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.profile-info .username,
+.profile-details .username {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.profile-info .profile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.profile-info .status-pill {
+  margin-left: 0;
+  margin-top: 0.25rem;
+}
+
+button {
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.input-form {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.input-wrapper textarea {
+  width: 100%;
+  padding: 8px 8px 8px 36px;
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.input-steam-icon {
+  position: absolute;
+  left: 10px;
+  color: #888;
+  pointer-events: none;
+}
+
+.input-wrapper textarea:focus {
+  box-shadow: 0 0 0 2px #4285f4;
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.primary-btn,
+.refresh-btn {
+  background-color: #333;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.action-button {
+  padding: 10px 18px;
+  font-size: 16px;
+  border-radius: 8px;
+  background-color: #444;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.action-button[aria-pressed="true"] {
+  background-color: #666;
+}
+
+.action-button[aria-pressed="true"] i {
+  filter: invert(1);
+}
+
+.btn-disabled {
+  background-color: #444;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+#completed-container,
+#failed-container {
+  margin-top: 16px;
+}
+
+.bucket-title {
+  margin-bottom: 0.5rem;
+}
+
+.jump-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #444;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.jump-btn.hidden {
+  display: none;
+}
+
+.inventory-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.status-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8em;
+  margin-left: 4px;
+  cursor: default;
+  transition: background 0.2s;
+}
+
+.status-pill.parsed {
+  color: #6fdc6f;
+  border-color: #4caf50;
+}
+
+.status-pill.private {
+  color: #ccc;
+  border-color: #777;
+}
+
+.status-pill.failed {
+  color: #ffaaaa;
+  border-color: #c00;
+  cursor: pointer;
+}
+
+.status-pill.failed:hover {
+  background: rgba(255, 0, 0, 0.1);
+}
+
+.item-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px;
+}
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 96px;
+  height: 124px;
+  padding: 4px;
+  margin: 0;
+  border: 3px solid var(--quality-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--quality-color, #1e1e1e);
+  position: relative; /* ensure badges overlay */
+}
+/* Base fill in border mode */
+body.border-mode .item-card {
+  --ring-w: 4px; /* ring thickness */
+  --card-fill: #1e1e1e; /* interior fill (same as before) */
+  background-color: var(--card-fill);
+}
+body.compact .item-wrapper {
+  margin: 2px;
+}
+body.compact .item-card {
+  width: 80px;
+  height: 110px;
+}
+body.compact .item-name {
+  font-size: 10px;
+}
+.item-card.trade-hold {
+  border-color: #ff4040;
+}
+/* ===== Non-border-mode tweaks: separate ring vs inner background ===== */
+/* In normal mode, keep the border bright, but darken the inner fill so the
+   item stands out without losing the quality color identity. */
+body:not(.border-mode) .item-card {
+  --ring-w: 3px;
+  border-width: var(--ring-w);
+  border-style: solid;
+  border-color: var(--quality-color, #cf6a32);
+  position: relative;
+  background:
+    linear-gradient(var(--quality-bg, #111), var(--quality-bg, #111))
+      padding-box,
+    linear-gradient(
+        var(--quality-color, #cf6a32),
+        var(--quality-color, #cf6a32)
+      )
+      border-box;
+}
+
+/* Derive a slightly darker tone for the background */
+body:not(.border-mode) .item-card {
+  --quality-bg: color-mix(in srgb, var(--quality-color, #cf6a32) 60%, black);
+}
+
+/* --- Uncraftable: always show a dashed outline in the primary quality color --- */
+/* Normal (non-border) mode: remove the painted ring layer so the dashed border is visible. */
+body:not(.border-mode) .item-card.uncraftable {
+  border-style: dashed !important;
+  border-width: 3px;
+  border-color: var(--quality-color, #cf6a32);
+  /* Only keep the inner background; drop the border-box gradient layer */
+  background: linear-gradient(var(--quality-bg, #111), var(--quality-bg, #111))
+    padding-box;
+}
+
+/* Border mode: dashed outline; no conic wedges / split ring. */
+body.border-mode .item-card.uncraftable {
+  /* Always show a true dashed outline in border mode */
+  border-style: dashed !important;
+  border-width: 3px !important;
+  border-color: var(--quality-color, #cf6a32) !important;
+  /* Remove any painted rings so the dashed stroke is visible
+     and make the inner background match other cards */
+  background: none !important;
+  background-color: inherit !important; /* use body.border-mode .item-card background */
+  background-clip: padding-box;
+  box-shadow: none !important;
+}
+/* Disable any ring overlays that could cover the dashed stroke */
+body.border-mode .item-card.uncraftable::before,
+body.border-mode .item-card.uncraftable::after {
+  content: none !important;
+}
+
+/* ===== Border Mode ring (rounded) ======================================= */
+/* 1) Single-quality: solid ring using layered backgrounds clipped to boxes */
+body.border-mode .item-card {
+  /* the inline border-color would otherwise cover our gradient ring */
+  border: var(--ring-w) solid transparent !important;
+  background:
+    /* inner fill */
+    linear-gradient(var(--card-fill), var(--card-fill)) padding-box,
+    /* base ring using primary quality */
+      linear-gradient(
+        var(--quality-color, #cf6a32),
+        var(--quality-color, #cf6a32)
+      )
+      border-box;
+}
+
+/* 2) Dual-quality: exact 50/50 split along the TL ↔ BR diagonal.         */
+/*    Primary (e.g., Strange) fills the first half; alt fills the second. */
+body.border-mode .item-card.has-dual-quality {
+  /* Change this angle if you want the split on the other diagonal: 45deg. */
+  --split-angle: 135deg; /* TL ↔ BR */
+  background:
+    linear-gradient(var(--card-fill), var(--card-fill)) padding-box,
+    conic-gradient(
+        from var(--split-angle) at 50% 50%,
+        var(--quality-color, #cf6a32) 0 50%,
+        var(--quality-alt, #8650ac) 0 100%
+      )
+      border-box;
+}
+
+.particle-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.particle-overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.item-card:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.item-badges {
+  position: absolute;
+  top: 6px; /* align with chevrons row */
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* a little breathing room between badges */
+  pointer-events: none;
+  font-size: 14px;
+  z-index: 3;
+}
+.item-meta-badges {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 3;
+}
+.meta-badge {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1px 4px;
+  border-radius: 999px;
+  font-size: 9px;
+  line-height: 1.1;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grade-badge,
+.graded-wear {
+  border: 1px solid currentColor;
+}
+.wear-badge {
+  color: #d9d9d9;
+}
+.grade-civilian-grade {
+  color: #9ed9ff;
+}
+.grade-freelance-grade {
+  color: #5d8eff;
+}
+.grade-mercenary-grade {
+  color: #8c63ff;
+}
+.grade-commando-grade {
+  color: #e65bff;
+}
+.grade-assassin-grade {
+  color: #ffa347;
+}
+.grade-elite-grade {
+  color: #ff5e5e;
+}
+.item-qty {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 3;
+}
+.item-badges .badge {
+  filter: drop-shadow(0 0 2px #0008);
+}
+.badge-icon {
+  width: 14px;
+  height: 14px;
+  filter: drop-shadow(0 0 2px #0008);
+  pointer-events: none;
+}
+
+/* Compact line for the modal "Festivized" row (prevents a big gap) */
+.festivized-row {
+  margin-top: 4px !important;
+  margin-bottom: 4px !important;
+}
+
+/* Festivized badge — image, no glow, sized to match other badges by height */
+.badge.festive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0; /* keep tight like other badges */
+  background: transparent; /* no box background */
+}
+.badge.festive .festive-icon {
+  height: 13px; /* nudge down to visually match chevrons */
+  width: auto; /* preserve 32x22 aspect ratio */
+  display: block;
+  object-fit: contain;
+  filter: none; /* no glow */
+}
+
+@media (max-width: 480px) {
+  .badge-icon {
+    width: 11px;
+    height: 11px;
+  }
+}
+.badge[data-icon="⚔"] {
+  color: #ff7e30;
+  filter: drop-shadow(0 0 3px #ff7e30);
+}
+
+.badge[data-icon="★"] {
+  color: #8650ac;
+  filter: drop-shadow(0 0 2px #8650ac);
+}
+
+/* Killstreak chevrons */
+.badge[data-icon="›"],
+.badge[data-icon="››"],
+.badge[data-icon="›››"] {
+  color: #ff7e30;
+  filter: drop-shadow(0 0 3px #ff7e30);
+}
+
+.chevron-icon {
+  font-weight: bold;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.badge[data-icon="👣"],
+.badge[data-icon="🎤"],
+.badge[data-icon="🗣️"],
+.badge[data-icon="🔥"],
+.badge[data-icon="👻"],
+.badge[data-icon="🎃"] {
+  color: #a156d6;
+  filter: drop-shadow(0 0 2px #a156d6);
+}
+.ks-effect {
+  color: #ffffff;
+  font-weight: bold;
+}
+.ks-tier {
+  color: #ffffff;
+  font-weight: bold;
+  margin-right: 2px;
+}
+.unusual-effect {
+  font-weight: bold;
+  color: #8650ac;
+  margin-right: 4px;
+}
+.item-img {
+  max-width: 64px;
+  max-height: 64px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 2;
+}
+.missing-icon {
+  width: 100%;
+  height: 50%;
+  background: #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-name {
+  color: #fff;
+  -webkit-text-stroke: 1px #000; /* Clean outline */
+  paint-order: stroke fill;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: break-word;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  font-size: 11px;
+  max-height: 42px;
+  position: relative;
+  z-index: 3;
+}
+
+.item-price {
+  margin-top: 2px;
+  font-size: 11px;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+/* ───── Paint colour dot (used in card & modal) ───────────────────── */
+.paint-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.killstreak-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.killstreak-tier {
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.sheen {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;
+}
+
+.sheen-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-size: cover;
+  display: inline-block;
+}
+
+.killstreaker {
+  font-style: normal;
+  color: #fff;
+}
+
+.tf2-hours {
+  margin: 0.25rem 0 0;
+  font-size: 0.9em;
+}
+
+a.backpack-link {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a.backpack-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+a.backpack-link:visited {
+  color: #ddd;
+}
+
+.history-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.history-link:hover {
+  text-decoration: underline;
+}
+
+.history-link:visited {
+  color: inherit;
+}
+
+.inline-icon {
+  height: 1em;
+  width: auto;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.footer {
+  text-align: center;
+  color: #aaa;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+.bptf-link {
+  color: #ccc;
+  text-decoration: none;
+}
+
+.bptf-link:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+.bptf-logo {
+  height: 1em;
+  width: auto;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.page-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 1em;
+  }
+  .inventory-container {
+    gap: 2px;
+    overflow-x: auto;
+  }
+  .profile-pic {
+    width: 48px;
+  }
+  .profile-details .username {
+    font-size: 1rem;
+  }
+}
+
+/* === Footer Refinement === */
+.site-footer {
+  text-align: center;
+  padding: 20px 12px 28px;
+  font-size: 0.8rem; /* Reduced from 0.9rem */
+  color: #b0b0b0;
+  line-height: 1.5;
+  border-top: 1px solid #333;
+}
+
+.site-footer .attribution,
+.site-footer .disclaimer {
+  margin-bottom: 10px;
+}
+
+.site-footer .attribution {
+  font-size: 0.9rem;
+}
+
+.site-footer a.bptf-link {
+  color: #b0b0b0;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px dashed #777;
+  transition:
+    color 0.2s ease,
+    border 0.2s ease;
+}
+
+.site-footer a.bptf-link:hover {
+  color: #ffffff;
+  border-bottom: 1px solid #999;
+}
+
+.site-footer a.schema-link {
+  color: #b0b0b0;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px dashed #777;
+  transition:
+    color 0.2s ease,
+    border 0.2s ease;
+}
+
+.site-footer a.schema-link:hover {
+  color: #ffffff;
+  border-bottom: 1px solid #999;
+}
+
+.footer-icon {
+  height: 1em;
+  vertical-align: middle;
+  margin-left: 4px;
+  opacity: 0.75;
+}
+
+.steam-icon {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+  font-size: 1em;
+  color: #c0c0c0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content-wrap {
+  flex: 1;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #f0f0f0;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-size: 0.95rem;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.hidden {
+  display: none;
+}
+
+#scan-toast i.fa-arrows-rotate {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Hide whole sections/buckets when empty */
+.bucket-hidden {
+  display: none !important;
+}
+.particle-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Ensure effect overlays don't block item card clicks */
+.item-card > .particle-bg {
+  pointer-events: none;
+}
+
+/* --- Center the media inside each card --- */
+.item-card {
+  position: relative; /* keep cursor rule elsewhere if you have one */
+}
+.item-media {
+  /* fill the card and center its contents */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px; /* keeps icons off the border ring */
+  position: relative; /* containing block for .particle-bg */
+}
+.item-media > img.item-img,
+.item-media > .kit-composite,
+.item-media > .missing-icon {
+  /* ensure the visible element is centered perfectly */
+  margin: 0 auto;
+}
+/* keep the effect image behind, never clickable */
+.item-media > .particle-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+/* visible media sits above overlay */
+.item-img,
+.kit-composite,
+.missing-icon {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make the whole card reliably clickable; overlays never intercept */
+.item-card {
+  position: relative;
+  cursor: pointer;
+}
+.item-badges,
+.item-qty,
+.item-meta-badges,
+.badge,
+.badge-icon,
+.paint-dot {
+  pointer-events: none;
+}
+
+/* Safety: if any old markup remains, hide card titles globally */
+.item-name {
+  display: none !important;
+}
+
+#modal-custom-name {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-top: 2px;
+}
+
+/* ---- Killstreak kit composite images ---- */
+.kit-composite {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.kit-bg {
+  width: 100%;
+  height: 100%;
+}
+
+.kit-weapon-overlay {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 50%;
+  max-width: 48px;
+  height: auto;
+  z-index: 2;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.kit-composite:hover .kit-weapon-overlay {
+  transform: scale(1.05);
+  transition: transform 0.2s ease-in-out;
+}
+
+.australium-icon {
+  width: 14px;
+  height: 14px;
+  filter: brightness(0) saturate(100%) invert(84%) sepia(43%) saturate(750%)
+    hue-rotate(10deg) brightness(110%);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.statclock-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 14px;
+  height: 14px;
+  z-index: 3;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .statclock-badge {
+    width: 11px;
+    height: 11px;
+    top: 3px;
+    left: 3px;
+  }
+  .item-card {
+    width: 88px;
+    height: 118px;
+  }
+  .item-name {
+    font-size: 10px;
+  }
+}
+
+/* --- Floating buttons (compact, lower-right) --- */
+.floating-btn {
+  position: fixed;
+  right: 12px;
+  z-index: 2000;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+}
+
+#refresh-floating-btn {
+  bottom: 12px;
+}
+
+#scroll-top-btn {
+  bottom: 56px;
+} /* sits just above refresh */
+
+.floating-btn .icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.floating-btn:hover:not([disabled]),
+.floating-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.floating-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .floating-btn {
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+  #refresh-floating-btn {
+    bottom: 10px;
+  }
+  #scroll-top-btn {
+    bottom: 50px;
+  }
+  .floating-btn .icon {
+    font-size: 12px;
+  }
+}
+
+/* ==== Scan toast: keep clear of floating controls and long text ==== */
+/* We offset the toast from the right edge to avoid overlapping the
+   lower-right floating buttons (scroll/top & refresh). The max-width
+   guard ensures long messages don't run under those controls.        */
+#scan-toast {
+  /* If these properties already exist earlier, these will override them */
+  right: 72px; /* ~4.5rem; leaves room for the FAB cluster */
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 12px; /* consistent internal spacing */
+  max-width: calc(100% - 120px); /* text can grow without colliding */
+  z-index: 2050; /* above content, below modals (which are typically >3000) */
+}
+
+/* Slightly tighter offset on narrow screens while still avoiding overlap */
+@media (max-width: 640px) {
+  #scan-toast {
+    right: 60px; /* ~3.75rem */
+    max-width: calc(100% - 104px);
+  }
+}
+
+/* Optional: if your toast is centered by default, ensure it's right-aligned.
+   Comment this back in only if needed in your sheet:
+   #scan-toast { left: auto; transform: none; } 
+*/
+
+/* ===== Floating Settings (gear FAB + menu) ===== */
+#settings-fab {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tf2-bg-2, #182028);
+  border: 1px solid var(--tf2-ring, rgba(255, 255, 255, 0.12));
+  color: var(--tf2-text, #e9edf3);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  font-size: 20px; /* slightly larger emoji */
+  line-height: 1; /* keep emoji centered */
+  cursor: pointer;
+  z-index: 2100;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+#settings-fab i {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Neat alignment for settings-menu icons */
+.settings-item .icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+}
+.settings-item .icon i {
+  line-height: 1;
+  font-size: 16px;
+}
+
+#settings-fab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+#settings-fab.fab-left {
+  left: calc(16px + env(safe-area-inset-left, 0px));
+}
+
+#settings-menu {
+  position: fixed;
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  /* above FAB */
+  display: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  background: var(--tf2-bg-1, #14181e);
+  border: 1px solid var(--tf2-ring, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.6);
+  padding: 8px;
+  border-radius: 12px;
+  z-index: 2100;
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+  min-width: 170px;
+}
+#settings-menu.open {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--tf2-text, #e9edf3);
+  font-size: 14px;
+  text-align: left;
+}
+.settings-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.settings-item[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Hard-hide legacy header toggles; settings menu replaces them */
+#compact-toggle-btn,
+#border-mode-btn,
+.toolbar .compact-btn,
+.toolbar .border-btn,
+button[data-role="toggle-compact"],
+button[data-role="toggle-border"] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  #settings-menu {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+    min-width: 152px;
+  }
+  #settings-fab.fab-left {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+  }
+}
+
+.settings-note { padding: 7px 10px; color: #aab8c5; font-size: 12px; max-width: 260px; overflow-wrap: anywhere; }
+.artwork-attribution { padding: 8px 12px 52px; text-align: right; font-size: 12px; color: #aab8c5; }
+.artwork-attribution a { color: #a6c1d6; }
+.artwork-attribution[hidden] { display: none; }
+
+.settings-item:disabled { opacity: .55; cursor: wait; }
+
+
+/* Compact, responsive scanner workspace. Keep existing item quality styles. */
+body { background: #151b21; color: #e4e9ef; }
+.content-wrap { width: min(1600px, 100%); box-sizing: border-box; margin: 0 auto; padding: 20px clamp(12px, 3vw, 40px) 24px; min-width: 0; }
+.scanner-heading { display: flex; align-items: center; margin-bottom: 18px; }
+.scanner-brand { display: flex; align-items: center; gap: 12px; }
+.scanner-mark { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #a86740; border-radius: 10px; background: #3b2b24; color: #e7a274; font-size: 22px; flex: 0 0 auto; }
+.scanner-brand h1 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.025em; line-height: 1.25; text-align: left; }
+.scanner-brand p { color: #aab8c5; margin: 3px 0 0; font-size: .85rem; }
+#scan-form { background: #20272e; border: 1px solid #414c58; border-radius: 12px; padding: 16px; text-align: left; margin-bottom: 14px; }
+.scan-panel-heading, .filter-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.scan-panel-heading label, .filter-heading label { color: #e4e9ef; font-size: .9rem; font-weight: 600; }
+.scan-panel-heading span, #filter-count { color: #aab8c5; font-size: .75rem; }
+#scan-form .input-wrapper { max-width: none; margin: 0; align-items: flex-start; }
+#scan-form .input-steam-icon { top: 12px; color: #a6c1d6; }
+#scan-form textarea { box-sizing: border-box; background: #151b21; color: #e4e9ef; border: 1px solid #526171; font: inherit; font-size: .88rem; min-height: 76px; }
+#scan-form .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; margin: 12px 0 0; gap: 8px; }
+#scan-form .action-button { display: inline-flex; align-items: center; gap: 7px; font-size: .85rem; font-weight: 600; padding: 9px 13px; border-radius: 7px; border: 1px solid #526171; background: #2b3540; color: #d5dfe8; }
+#scan-form .primary-btn { background: #b96736; border-color: #d58351; color: #fff; }
+#scan-form .primary-btn:hover { background: #ca7645; }
+#scan-form .action-button:disabled { opacity: .5; cursor: not-allowed; }
+#scan-form #toggle-density, #scan-form #toggle-quality { display: none; }
+#scan-error:not([hidden]) { color: #ffc5b6; font-size: .85rem; margin: 0 0 12px; }
+.inventory-filters { padding: 12px 14px; border: 1px solid #414c58; border-radius: 10px; background: #20272e; margin-bottom: 16px; }
+.inventory-filters[hidden] { display: none; }
+#global-item-search { width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #526171; border-radius: 6px; background: #151b21; font: inherit; font-size: .85rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.filter-chip { --accent: #a6c1d6; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 5px; border: 1px solid #414c58; color: #d5dfe8; background: #192128; font: inherit; font-size: .75rem; cursor: pointer; }
+.filter-chip i { color: var(--accent); }
+.filter-chip[aria-pressed="true"] { border-color: var(--accent); background: #364450; }
+.filter-chip:hover { background: #2b3540; }
+.filter-unusual { --accent: #b88ae0; }
+.filter-strange, .filter-parts { --accent: #e29a69; }
+.filter-australium { --accent: #e7c34e; }
+.filter-spells { --accent: #75c96b; }
+.item-wrapper.global-filter-hidden { display: none !important; }
+.inventory-match-count { color: #aab8c5; font-size: .75rem; white-space: nowrap; }
+.bucket-title { font-size: .95rem; font-weight: 600; color: #c4d0db; margin: 12px 0 8px; }
+#completed-container, #failed-container { margin-top: 8px; }
+.user-card { background: #20272e; border: 1px solid #414c58; border-radius: 10px; padding: 10px; min-width: 0; }
+.user-card .user-header { background: #20272e; padding: 6px 8px 10px; border-bottom: 1px solid #35414d; margin-bottom: 10px; gap: 12px; flex-wrap: wrap; }
+.user-profile, .profile-details { min-width: 0; }
+.profile-details .username { overflow-wrap: anywhere; }
+.user-controls { flex-wrap: wrap; min-width: 0; }
+.user-search { background: #151b21; border: 1px solid #526171; border-radius: 6px; max-width: 100%; box-sizing: border-box; }
+.inventory-scroll .inventory-container { min-width: 0; flex: 1 1 auto; }
+.site-footer { border-color: #35414d; color: #aab8c5; }
+#scan-form button:focus-visible, .filter-chip:focus-visible, #global-item-search:focus-visible { outline: 2px solid #a6c1d6; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .content-wrap { padding: 14px 10px 20px; }
+  .scanner-heading { margin-bottom: 12px; }
+  #scan-form { padding: 12px; }
+  #scan-form .form-actions { gap: 6px; }
+  #scan-form .action-button { font-size: .78rem; padding: 8px 10px; }
+  .scan-panel-heading span { display: none; }
+  .user-card .user-header { position: relative; top: auto; padding: 4px 3px 8px; }
+  .user-controls { width: 100%; }
+  .user-search { flex: 1 1 120px; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fade-in { transition: none; } }
+
+/* Compact player summary: use the existing desktop header's free space. */
+.filter-toolbar { display:flex; align-items:baseline; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; }
+.filter-toolbar .filter-chips { flex:1 1 auto; }
+.player-sort { display:flex; align-items:center; gap:6px; margin-top:10px; margin-left:auto; flex-wrap:wrap; }
+.player-sort > span { color:#aab8c5; font-size:.75rem; }
+.player-sort .sort-direction { font-size:.65rem; }
+.player-summary { display:flex; flex:1 1 auto; align-items:center; justify-content:center; gap:clamp(8px,1.5vw,24px); min-width:0; }
+.player-summary[hidden] { display:none; }
+.summary-stat { display:flex; flex-direction:column; white-space:nowrap; line-height:1.2; }
+.summary-label { font-size:.7rem; color:#aab8c5; }
+.summary-stat strong { font-size:1rem; font-variant-numeric:tabular-nums; }
+.summary-value strong { color:#e7c34e; }
+.summary-unusual strong { color:#b88ae0; }
+.summary-special { display:grid; grid-template-columns:repeat(2,max-content); gap:3px 10px; font-size:.73rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.summary-craft { color:#e29a69; }
+.summary-spells { color:#75c96b; }
+.summary-stat[hidden], .summary-special[hidden], .summary-special > span[hidden] { display:none; }
+.low-craft-badge { color:#ffd5a8; background:#38271e; border-radius:3px; padding:0 3px; font-weight:700; line-height:1.2; }
+@media (min-width:900px) {
+  .user-card .user-header { flex-wrap:nowrap; }
+  .user-header .user-profile { flex:0 1 auto; }
+  .user-header .user-controls { flex:0 1 auto; }
+  .user-header .user-search { min-width:90px; width:clamp(100px,12vw,190px); }
+}
+@media (max-width:899px) {
+  .player-summary { order:3; flex:1 1 100%; justify-content:flex-start; gap:12px; overflow-x:auto; }
+  .summary-stat { flex-direction:row; align-items:baseline; gap:5px; }
+  .summary-stat strong { font-size:.8rem; }
+  .summary-special { display:flex; gap:7px; }
+}
+
+/* Consistent, small attribute glyphs; no changes to item quality/wear. */
+.homepage-australium-icon { width: 1em; height: 1em; margin-left: 0; object-fit: contain; vertical-align: -.12em; flex-shrink: 0; }
+.badge.semantic-badge { display: inline-flex; align-items: center; justify-content: center; font-size: 12px; line-height: 1; filter: drop-shadow(0 0 2px #0009); }
+.semantic-badge-image { width: 1em; height: 1em; object-fit: contain; }
+#modal-badges .semantic-badge { font-size: 14px; }
+@media (max-width:480px) { .item-badges .semantic-badge { font-size: 11px; } }
+
+/* Modal badges mirror actual card badges, including local item art. */
+#item-modal #modal-badges { align-items:center; gap:6px; }
+#item-modal #modal-badges[hidden] { display:none; }
+#modal-badges .statclock-badge { position:static; width:16px; height:16px; }
+#modal-badges .badge-icon { width:16px; height:16px; }
+#modal-badges .australium-icon, #modal-badges .paint-dot { margin:0; }
+#modal-badges .modal-detail-badge { pointer-events:auto; cursor:pointer; }
+
+/* Keep compact card pills centered and within the inner card width.
+   Width includes the border and padding; longer labels may wrap rather than
+   clipping or extending beyond the right edge. Modal styles are unaffected. */
+body.compact .item-card .item-meta-badges {
+  align-items: center;
+  inset-inline: 3px;
+  min-width: 0;
+}
+body.compact .item-card .meta-badge {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1px 3px;
+  text-align: center;
+  font-size: 8.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.15;
+}

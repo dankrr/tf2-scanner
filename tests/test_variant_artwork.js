@@ -1,0 +1,32 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const {JSDOM} = require("jsdom");
+(async () => {
+  const dom = new JSDOM('<p id="scan-error"></p><div id="settings-menu"><div id="variant-artwork-status"></div></div><footer id="artwork-attribution" hidden>Data by TastyRock</footer><div class="user-card parsed"><div data-variant-artwork><img class="item-img" src="https://example.com/stock.png"></div></div>',{runScripts:"outside-only"});
+  const w = dom.window, node = w.document.querySelector("[data-variant-artwork]");
+  node.dataset.item = JSON.stringify({defindex:"205",is_australium:true,base_name:"Rocket Launcher",image_url:"https://example.com/stock.png"});
+  w.variantImageMode = "live";
+  let calls = [];
+  const url = "https://community.steamstatic.com/economy/image/abcdef1234567890";
+  w.fetch = async (path, options) => {
+    assert.equal(path,"/api/appearance-artwork");
+    const data = JSON.parse(options.body);
+    calls.push(data.resolve);
+    assert.equal(data.items.length,1);
+    return {ok:true,json:async()=>({images:{"205;11;australium":{url,source:"tastyrock"}},pending:[],status:"complete"})};
+  };
+  w.eval(fs.readFileSync("static/variant_artwork.js","utf8"));
+  w.variantArtwork.pause();
+  w.variantArtwork.schedule();
+  await new Promise(r=>setTimeout(r,150));
+  assert.equal(calls.length,0,"No artwork calls while scanning");
+  w.variantArtwork.resume();
+  for(let i=0;i<100 && !calls.length;i++) await new Promise(r=>setTimeout(r,10));
+  assert.deepEqual(calls,[false],"cache first; no upstream on hit");
+  assert.equal(node.querySelector("img").src,url);
+  assert.equal(w.document.getElementById("variant-artwork-status").parentElement.id,"settings-menu");
+  assert.equal(w.document.getElementById("artwork-attribution").hidden,false);
+  node.querySelector("img").onerror();
+  assert.equal(node.querySelector("img").src,"https://example.com/stock.png");
+  dom.window.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});

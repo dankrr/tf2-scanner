@@ -1,0 +1,74 @@
+{
+  "icons": {
+    "🔧": {
+      "fa": "wrench",
+      "color": "#CF6A32"
+    },
+    "👣": {
+      "fa": "shoe-prints",
+      "color": "#a88bdf"
+    },
+    "🖌": {
+      "fa": "paintbrush",
+      "color": "#75c96b"
+    },
+    "🖌️": {
+      "fa": "paintbrush",
+      "color": "#75c96b"
+    },
+    "🗣️": {
+      "fa": "wave-square",
+      "color": "#b88ae0"
+    },
+    "🎤": {
+      "fa": "microphone",
+      "color": "#b88ae0"
+    },
+    "🎃": {
+      "image": "/static/images/icons/pumpkin.svg",
+      "color": "#e29a49"
+    },
+    "🔥": {
+      "fa": "fire-flame-curved",
+      "color": "#75c96b"
+    },
+    "👻": {
+      "fa": "ghost",
+      "color": "#c5dbb8"
+    },
+    "✨": {
+      "fa": "wand-magic-sparkles",
+      "color": "#75c96b"
+    }
+  },
+  "spells": {
+    "Team Spirit Footprints": {
+      "fa": "shoe-prints",
+      "color": "#d95858"
+    },
+    "Headless Horseshoes": {
+      "fa": "shoe-prints",
+      "color": "#d5b7ef"
+    },
+    "Corpse Gray Footprints": {
+      "fa": "shoe-prints",
+      "color": "#a5aaa5"
+    },
+    "Violent Violet Footprints": {
+      "fa": "shoe-prints",
+      "color": "#8f63ef"
+    },
+    "Bruised Purple Footprints": {
+      "fa": "shoe-prints",
+      "color": "#ad479c"
+    },
+    "Gangreen Footprints": {
+      "fa": "shoe-prints",
+      "color": "#78ce49"
+    },
+    "Rotten Orange Footprints": {
+      "fa": "shoe-prints",
+      "color": "#e28a37"
+    }
+  }
+}

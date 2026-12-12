@@ -1,0 +1,12 @@
+        {% for item in items if not item._hidden %} {# ↑ keep border-color
+        for quality #}
+
+        <div
+          class="item-wrapper"
+          data-name="{{ (item.display_name or item.composite_name or item.base_name or item.name)|e }}{% if 0 < (item.craft_number|default(0)|int) < 1000 %} #{{ item.craft_number|int }}{% endif %}"
+        >
+          {% include "item_card.html" %} {% if item.price_string %}
+          <div class="item-price">{{ item.formatted_price }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}

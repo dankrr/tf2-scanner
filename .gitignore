@@ -1,0 +1,16 @@
+.env
+__pycache__/
+data/
+!data/
+!data/effect_names.json
+!data/effect_names.json
+cache/
+!cache/
+cache/*
+!cache/schema/
+cache/schema/*
+!cache/schema/parts.json
+!cache/schema/effects.json
+cached_inventories/*
+.venv/
+.coverage

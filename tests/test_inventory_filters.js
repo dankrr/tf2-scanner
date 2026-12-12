@@ -1,0 +1,85 @@
+const assert = require("node:assert/strict");
+const {JSDOM} = require("jsdom");
+const fs = require("node:fs");
+(async () => {
+  const dom = new JSDOM('<section id="inventory-filters" hidden><input id="global-item-search"><span id="filter-count"></span><button data-filter="all"></button><button data-filter="unusual"></button><button data-filter="parts"></button><button data-filter="australium"></button></section><div id="results"></div>', {runScripts:"outside-only",pretendToBeVisual:true});
+  const w = dom.window;
+  w.eval(fs.readFileSync("static/inventory_filters.js","utf8"));
+  await new Promise(r=>w.addEventListener("DOMContentLoaded",r,{once:true}));
+  const results = w.document.getElementById("results");
+  function add(item) {
+    const card = w.document.createElement("div");
+    card.className = "user-card";
+    card.innerHTML = '<span class="inventory-match-count"></span><div class="item-wrapper"><div class="item-card"></div></div>';
+    card.querySelector(".item-card").dataset.item = JSON.stringify(item);
+    results.append(card);
+    return card.querySelector(".item-wrapper");
+  }
+  const unusual = add({display_name:"Hat",is_unusual:true,is_australium:true,quantity:2});
+  const strange = add({display_name:"Rocket Launcher",strange_parts:["Headshot Kills"]});
+  const wait = () => new Promise(r=>w.setTimeout(r,40));
+  await wait();
+  assert.equal(w.document.getElementById("inventory-filters").hidden,false);
+  assert.equal(w.document.getElementById("filter-count").textContent,"3 of 3 items");
+  w.document.querySelector('[data-filter="australium"]').click();
+  await wait();
+  assert.equal(unusual.classList.contains("global-filter-hidden"),false);
+  assert.equal(strange.classList.contains("global-filter-hidden"),true);
+  w.document.querySelector('[data-filter="australium"]').click();
+  w.document.querySelector('[data-filter="parts"]').click();
+  await wait();
+  assert.equal(unusual.classList.contains("global-filter-hidden"),true);
+  assert.equal(strange.classList.contains("global-filter-hidden"),false);
+  const newPart = add({display_name:"Shotgun",strange_parts:["Dominations"]});
+  await wait();
+  assert.equal(newPart.classList.contains("global-filter-hidden"),false);
+  const input = w.document.getElementById("global-item-search");
+  input.value = "headshot";
+  input.dispatchEvent(new w.Event("input"));
+  await wait();
+  assert.equal(newPart.classList.contains("global-filter-hidden"),true);
+  strange.style.display = "none";
+  results.dispatchEvent(new w.Event("input",{bubbles:true}));
+  await wait();
+  assert.equal(w.document.getElementById("filter-count").textContent,"0 of 4 items");
+  dom.window.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
+(async () => {
+  const dom = new JSDOM('<section id="inventory-filters"><input id="global-item-search"><button data-player-sort="hours"></button><button data-player-sort="value"></button></section><div id="results" data-key-ref="50"><div id="completed-container"></div></div>', {runScripts:"outside-only",pretendToBeVisual:true});
+  const w = dom.window;
+  w.eval(fs.readFileSync("static/inventory_filters.js","utf8"));
+  await new Promise(r=>w.addEventListener("DOMContentLoaded",r,{once:true}));
+  const bucket = w.document.getElementById("completed-container");
+  function add(id,hours,item,cls="parsed") {
+    const card = w.document.createElement("div");
+    card.id=id; card.className="user-card "+cls; card.dataset.playtime=hours;
+    card.innerHTML='<div class="player-summary"><strong data-summary="value"></strong><strong data-summary="items"></strong><span class="summary-stat"><strong data-summary="unusual"></strong></span><span class="summary-special"><span><strong data-summary="spells"></strong></span><span><strong data-summary="craft"></strong></span></span></div><div class="item-wrapper"><div class="item-card"></div></div>';
+    card.querySelector(".item-card").dataset.item=JSON.stringify(item);
+    bucket.append(card); return card;
+  }
+  const a=add("a","12",{quantity:2,price:{value_raw:112},is_unusual:true,is_australium:true});
+  const unpriced=a.querySelector(".item-wrapper").cloneNode(true);
+  unpriced.querySelector(".item-card").dataset.item=JSON.stringify({display_name:"Unpriced item"});
+  a.appendChild(unpriced);
+  const b=add("b","250",{price:{value_raw:59},strange_parts:["Headshot Kills"]});
+  add("c","",{});
+  add("d","1000",{},"private");
+  const wait=()=>new Promise(r=>w.setTimeout(r,45));
+  const ids=()=>Array.from(bucket.children,c=>c.id).join(",");
+  await wait();
+  assert.equal(a.querySelector('[data-summary="value"]').textContent,"4 keys");
+  assert.match(a.querySelector('[data-summary="value"]').title,/2 of 3 inventory items/);
+  assert.equal(a.querySelector(".summary-special").hidden,true);
+  assert.equal(a.querySelector('[data-summary="unusual"]').textContent,"2");
+  assert.equal(a.querySelector('[data-summary="unusual"]').parentElement.hidden,false);
+  assert.equal(b.querySelector('[data-summary="unusual"]').parentElement.hidden,true);
+  assert.equal(b.querySelector('[data-summary="value"]').textContent,"1 key");
+  const hours=w.document.querySelector('[data-player-sort="hours"]');
+  const value=w.document.querySelector('[data-player-sort="value"]');
+  hours.click(); await wait(); assert.equal(ids(),"b,a,c,d");
+  value.click(); await wait(); assert.equal(ids(),"a,b,c,d");
+  value.click(); await wait(); assert.equal(ids(),"b,a,c,d");
+  value.click(); await wait(); assert.equal(ids(),"a,b,c,d");
+  dom.window.close();
+})().catch(e=>{console.error(e);process.exitCode=1;});
